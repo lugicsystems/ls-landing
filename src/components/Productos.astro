@@ -1,4 +1,13 @@
 ---
+import { Image } from 'astro:assets';
+import tickeadora from '../assets/equipos/tickeadora.png';
+import lectorCodigos from '../assets/equipos/lector-codigos.png';
+import balanza from '../assets/equipos/balanza.png';
+import impresoraEtiquetas from '../assets/equipos/impresora-etiquetas.png';
+import miniPc from '../assets/equipos/mini-pc.png';
+import miniPc2 from '../assets/equipos/mini-pc2.png';
+import sfcLegacyBox from '../assets/sfc-legacy-box.png';
+
 const features = [
   'Facturación Electrónica con ARCA',
   'Control Interno de ventas',
@@ -28,27 +37,27 @@ const equipos = [
   {
     nombre: 'Tickeadora térmica de 80mm',
     descripcion: 'Impresión de tickets y comprobantes de venta en segundos.',
-    imgs: ['/images/equipos/tickeadora.png'],
+    imgs: [tickeadora],
   },
   {
     nombre: 'Lector de código de barras',
     descripcion: 'Lectura instantánea para agilizar ventas y control de stock.',
-    imgs: ['/images/equipos/lector-codigos.png'],
+    imgs: [lectorCodigos],
   },
   {
     nombre: 'Balanzas digitales',
     descripcion: 'Integración directa para transmitir artículos y precios a Balanzas Digitales.',
-    imgs: ['/images/equipos/balanza.png'],
+    imgs: [balanza],
   },
   {
     nombre: 'Impresora de etiquetas',
     descripcion: 'Emisión de etiquetas con código de barras para tus productos.',
-    imgs: ['/images/equipos/impresora-etiquetas.png'],
+    imgs: [impresoraEtiquetas],
   },
   {
     nombre: 'Mini PC',
     descripcion: 'Equipamiento compacto y potente, ideal para puntos de venta.',
-    imgs: ['/images/equipos/mini-pc.png', '/images/equipos/mini-pc2.png'],
+    imgs: [miniPc, miniPc2],
   },
 ];
 ---
@@ -130,9 +139,10 @@ const equipos = [
 
       <!-- Imagen caja SFC Legacy -->
       <div class="flex items-center justify-center">
-        <img
-          src="/images/sfc-legacy-box.png"
+        <Image
+          src={sfcLegacyBox}
           alt="SFC Legacy — Software de Gestión Comercial"
+          width={900}
           class="w-full max-w-md drop-shadow-2xl"
           loading="lazy"
         />
@@ -158,9 +168,10 @@ const equipos = [
             <!-- Imagen / mini carrusel -->
             <div class="equipo-imgs w-full relative" style="height: 120px;">
               {equipo.imgs.map((img, ii) => (
-                <img
+                <Image
                   src={img}
                   alt={equipo.nombre}
+                  width={480}
                   class={`equipo-img absolute inset-0 w-full h-full object-contain transition-opacity duration-300 ${ii === 0 ? 'opacity-100' : 'opacity-0'}`}
                   data-equipo={ei}
                   data-idx={ii}

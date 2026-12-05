@@ -29,7 +29,10 @@ import comboGeneral from '../assets/combo-general.png';
         <div class="relative bg-brand-dark">
           <Image
             src={comboGeneral}
+            widths={[360, 720, 1080]}
+            sizes="(min-width: 1024px) 448px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
             width={1080}
+            quality={80}
             alt="MEGA COMBO! — Lugic Systems®"
             class="w-full h-full object-contain"
             loading="lazy"

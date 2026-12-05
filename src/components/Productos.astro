@@ -8,6 +8,14 @@ import miniPc from '../assets/equipos/mini-pc.png';
 import miniPc2 from '../assets/equipos/mini-pc2.png';
 import sfcLegacyBox from '../assets/sfc-legacy-box.png';
 
+// Anchos generados: hasta 3x el máximo mostrado (equipos 262 px → 786; caja 448 px → 1344),
+// sin superar el original (Astro no hace upscaling).
+const equipoWidths = [262, 524, 786];
+const equipoSizes =
+  '(min-width: 1280px) 196px, (min-width: 1024px) calc((100vw - 128px) / 5 - 34px), (min-width: 640px) calc((100vw - 80px) / 3 - 34px), calc((100vw - 48px) / 2 - 34px)';
+const cajaWidths = [448, 896, 1344];
+const cajaSizes = '(min-width: 480px) 448px, calc(100vw - 32px)';
+
 const features = [
   'Facturación Electrónica con ARCA',
   'Control Interno de ventas',
@@ -142,7 +150,10 @@ const equipos = [
         <Image
           src={sfcLegacyBox}
           alt="SFC Legacy — Software de Gestión Comercial"
-          width={900}
+          widths={cajaWidths}
+          sizes={cajaSizes}
+          width={896}
+          quality={80}
           class="w-full max-w-md drop-shadow-2xl"
           loading="lazy"
         />
@@ -171,7 +182,10 @@ const equipos = [
                 <Image
                   src={img}
                   alt={equipo.nombre}
-                  width={480}
+                  widths={equipoWidths}
+                  sizes={equipoSizes}
+                  width={524}
+                  quality={80}
                   class={`equipo-img absolute inset-0 w-full h-full object-contain transition-opacity duration-300 ${ii === 0 ? 'opacity-100' : 'opacity-0'}`}
                   data-equipo={ei}
                   data-idx={ii}
